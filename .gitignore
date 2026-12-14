@@ -1,0 +1,8 @@
+# Installed packages (recreated with `npm install`)
+node_modules/
+
+# Generated test coverage reports
+coverage/
+
+# Logs
+*.log

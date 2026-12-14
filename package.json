@@ -1,0 +1,19 @@
+{
+  "name": "findmypast-primes",
+  "version": "1.0.0",
+  "description": "A web app that shows a multiplication table of the first N prime numbers.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}
