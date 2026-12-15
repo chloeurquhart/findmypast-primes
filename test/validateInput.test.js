@@ -34,25 +34,25 @@ describe('validateInput', () => {
 
   describe('enforces the allowed range', () => {
     it('accepts 1, the minimum allowed value', () => {
-        expect(validateInput('1')).toEqual({ ok: true, value: 1 });
+      expect(validateInput('1')).toEqual({ ok: true, value: 1 });
     });
 
     it('accepts MAX_N, the maximum allowed value', () => {
-        expect(validateInput(String(MAX_N))).toEqual({ ok: true, value: MAX_N });
+      expect(validateInput(String(MAX_N))).toEqual({ ok: true, value: MAX_N });
     });
 
     it('rejects 0, below the minimum allowed value', () => {
-        expect(validateInput('0')).toEqual({
-            ok: false,
-            error: `Enter a whole number from 1 to ${MAX_N}.`,
-        });
+      expect(validateInput('0')).toEqual({
+        ok: false,
+        error: `Enter a whole number from 1 to ${MAX_N}.`,
+      });
     });
 
     it('rejects MAX_N + 1, above the maximum allowed value', () => {
-        expect(validateInput(String(MAX_N + 1))).toEqual({
-            ok: false,
-            error: `Enter a whole number from 1 to ${MAX_N}.`,
-        });
+      expect(validateInput(String(MAX_N + 1))).toEqual({
+        ok: false,
+        error: `Enter a whole number from 1 to ${MAX_N}.`,
+      });
     });
   });
 });
