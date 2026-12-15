@@ -29,4 +29,5 @@ _To be written._
 
 ## What I would do with more time
 
-_To be written._
+* Extend MAX_N to see how far we can take it e.g. N = 1,000,000 
+* Two commits were fixing spacing: would be nice to implement a linter/formatter like Biome  
