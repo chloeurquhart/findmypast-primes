@@ -11,6 +11,15 @@ const TABLE_FOR_3 = [
   [5, 10, 15, 25],
 ];
 
+describe('GET /', () => {
+  it('serves the web page', async () => {
+    const response = await request(app).get('/');
+
+    expect(response.status).toBe(200);
+    expect(response.text).toContain('<table></table>');
+  });
+});
+
 describe('GET /api/table', () => {
   it('returns the table for N', async () => {
     const response = await request(app).get('/api/table?n=3');

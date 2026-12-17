@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prime tables</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@400;500&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Prime tables</h1>
+      <p class="intro">Times tables, but only for prime numbers.</p>
+
+      <form>
+        <label>
+          How many primes?
+          <input name="n" value="10" inputmode="numeric" autocomplete="off">
+        </label>
+        <label>
+          Algorithm
+          <select name="algorithm">
+            <option value="sieve">Sieve of Eratosthenes</option>
+            <option value="trial-division">Trial division</option>
+          </select>
+        </label>
+        <button>Show table</button>
+      </form>
+
+      <p id="message" role="status"></p>
+      <div class="table-area">
+        <table></table>
+      </div>
+    </main>
+  </body>
+</html>

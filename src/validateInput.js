@@ -1,5 +1,5 @@
-// This is the largest N we'll accept (for now) - don't want to overload server
-export const MAX_N = 1000;
+// The largest N we'll accept. Measured in the browser: 300 shows in about a second, 1,000 took 10.
+export const MAX_N = 300;
 
 const DIGITS_ONLY = /^[0-9]+$/;
 
