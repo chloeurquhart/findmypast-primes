@@ -5,6 +5,8 @@ import { validateInput } from './validateInput.js';
 
 export const app = express();
 
+app.use(express.static('public'));
+
 // Example: /api/table?n=10&algorithm=sieve
 app.get('/api/table', (request, response) => {
   const { n, algorithm = 'sieve' } = request.query;

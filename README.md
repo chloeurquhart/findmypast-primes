@@ -16,12 +16,11 @@ For N = 3:
 Requires [Node.js](https://nodejs.org/) 22.12 or newer.
 
 ```bash
-npm install     # install dependencies
-npm test        # run the tests
+npm install       # install dependencies
+npm start         # start the app, then open http://localhost:3000
+npm test          # run the tests
 npm run coverage  # run the tests and show test coverage
 ```
-
-_Instructions for starting the web app will be added once it exists._
 
 ## What I'm pleased with
 

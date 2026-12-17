@@ -1,0 +1,142 @@
+:root {
+  --page: #fdf5f6;
+  --panel: #fffbfb;
+  --line: #f3e0e4;
+  --header: #fbebee;
+  --text: #8a5a66;
+  --rose: #a24365;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.5 Jost, 'Century Gothic', sans-serif;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  color: var(--rose);
+  font: 500 3.5rem/1.1 'Cormorant Garamond', Georgia, serif;
+}
+
+.intro {
+  margin: 0.5rem 0 2.5rem;
+  font-size: 1.125rem;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1.5rem;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+input,
+select,
+button {
+  box-sizing: border-box;
+  height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  color: var(--rose);
+  font: inherit;
+}
+
+input {
+  width: 9rem;
+}
+
+button {
+  background: var(--header);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--line);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+#message {
+  min-height: 1.5rem;
+  margin: 2rem 0 1rem;
+}
+
+/* Wide tables scroll inside this area, so the page itself never does. */
+.table-area {
+  width: fit-content;
+  max-width: 100%;
+  max-height: 70vh;
+  overflow: auto;
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+th {
+  position: sticky;
+  background: var(--header);
+  color: var(--rose);
+  font-weight: 500;
+}
+
+/* Keep the primes in view, and above the other cells, while scrolling. */
+tbody th {
+  left: 0;
+  z-index: 1;
+}
+
+thead th {
+  top: 0;
+  z-index: 2;
+}
+
+thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+
+.wave {
+  animation: fade-in 0.6s ease-out backwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none;
+  }
+}
