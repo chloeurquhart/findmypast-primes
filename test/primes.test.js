@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { trialDivision } from '../src/primes/trialDivision.js';
+import { sieveOfEratosthenes } from '../src/primes/sieveOfEratosthenes.js';
 
 // Every prime algorithm must pass the same tests, so they can be swapped freely.
 describe.each([
   ['trialDivision', trialDivision],
+  ['sieveOfEratosthenes', sieveOfEratosthenes],
 ])('%s', (_name, generatePrimes) => {
   it('returns the first 10 primes in order', () => {
     expect(generatePrimes(10)).toEqual([2, 3, 5, 7, 11, 13, 17, 19, 23, 29]);
