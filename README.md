@@ -26,9 +26,8 @@ _Instructions for starting the web app will be added once it exists._
 ## What I'm pleased with
 
 ### How much faster is the Sieve? 
-Approx. timings on my machine: 
 
-Approximate timings on my computer:
+Approximate timings on my machine:
 
 | Primes    | Trial division | Sieve of Eratosthenes |
 | --------- | -------------- | --------------------- |
