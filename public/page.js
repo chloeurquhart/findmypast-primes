@@ -3,10 +3,6 @@ const message = document.querySelector('#message');
 const table = document.querySelector('table');
 const numberFormat = new Intl.NumberFormat('en-GB');
 
-// How many diagonals of the table fade in. This covers what fits on screen, so
-// large tables don't slow down by animating cells nobody can see.
-const WAVE_LENGTH = 40;
-
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
@@ -37,16 +33,38 @@ function drawTable(rows) {
       const cell = document.createElement(isHeader ? 'th' : 'td');
       cell.textContent = value === null ? '×' : numberFormat.format(value);
 
-      // Cells further from the top-left corner fade in later, which makes the wave.
-      const diagonal = rowIndex + columnIndex;
-      if (diagonal < WAVE_LENGTH) {
-        cell.className = 'wave';
-        cell.style.animationDelay = `${diagonal * 30}ms`;
-      }
-
       tableRow.append(cell);
     });
   });
+
+  fadeInVisibleCells();
+}
+
+// Fades in every cell that fits in the table area, starting from the top-left
+// corner. Cells out of view don't animate, so large tables stay fast.
+function fadeInVisibleCells() {
+  const area = table.parentElement;
+  area.scrollTo(0, 0); // a new table starts at its corner, even if the last one was scrolled
+  const { right, bottom } = area.getBoundingClientRect();
+
+  // The browser has laid out the table by now, so we can see which cells fit.
+  const rowsInView = countUntil([...table.rows], (row) => row.getBoundingClientRect().top >= bottom);
+  const columnsInView = countUntil([...table.rows[0].cells], (cell) => cell.getBoundingClientRect().left >= right);
+
+  for (let rowIndex = 0; rowIndex < rowsInView; rowIndex += 1) {
+    for (let columnIndex = 0; columnIndex < columnsInView; columnIndex += 1) {
+      // Cells further from the top-left corner fade in later, which makes the wave.
+      const cell = table.rows[rowIndex].cells[columnIndex];
+      cell.className = 'wave';
+      cell.style.animationDelay = `${(rowIndex + columnIndex) * 30}ms`;
+    }
+  }
+}
+
+// Returns how many items come before the first one that is out of view.
+function countUntil(items, isOutOfView) {
+  const index = items.findIndex(isOutOfView);
+  return index === -1 ? items.length : index;
 }
 
 // Show a table straight away, using the values already in the form.
