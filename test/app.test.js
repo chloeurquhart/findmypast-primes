@@ -34,7 +34,7 @@ describe('GET /api/table', () => {
     expect(response.body).toEqual({ table: TABLE_FOR_3 });
   });
 
-  it.each(['sieve', 'trial-division'])('returns the same table using %s', async (algorithm) => {
+  it.each([...ALGORITHMS.keys()])('returns the same table using %s', async (algorithm) => {
     const response = await request(app).get(`/api/table?n=3&algorithm=${algorithm}`);
 
     expect(response.status).toBe(200);
@@ -44,10 +44,14 @@ describe('GET /api/table', () => {
   it('uses the algorithm the user chose', async () => {
     ALGORITHMS.set('fake', () => [7, 11]);
 
-    const response = await request(app).get('/api/table?n=2&algorithm=fake');
-    ALGORITHMS.delete('fake');
+    try {
+      const response = await request(app).get('/api/table?n=2&algorithm=fake');
 
-    expect(response.body.table[0]).toEqual([null, 7, 11]);
+      expect(response.body.table[0]).toEqual([null, 7, 11]);
+    } finally {
+      // Runs even if the test fails, so the fake algorithm never leaks into other tests.
+      ALGORITHMS.delete('fake');
+    }
   });
 
   it('rejects an invalid N with a helpful message', async () => {
