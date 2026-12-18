@@ -35,6 +35,10 @@ function drawTable(rows) {
     row.forEach((value, columnIndex) => {
       const isHeader = rowIndex === 0 || columnIndex === 0;
       const cell = document.createElement(isHeader ? 'th' : 'td');
+      if (isHeader) {
+        // Tells screen readers whether this prime labels a column or a row.
+        cell.scope = rowIndex === 0 ? 'col' : 'row';
+      }
       cell.textContent = value === null ? '×' : numberFormat.format(value);
 
       // Cells further from the top-left corner fade in later, which makes the wave.
