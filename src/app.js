@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import express from 'express';
 import { buildPrimeTable } from './buildPrimeTable.js';
 import { ALGORITHMS } from './primes/algorithms.js';
@@ -5,7 +6,10 @@ import { validateInput } from './validateInput.js';
 
 export const app = express();
 
-app.use(express.static('public'));
+app.disable('x-powered-by');
+
+// Found from this file's folder, so the page loads wherever the app is started from.
+app.use(express.static(join(import.meta.dirname, '..', 'public')));
 
 // Example: /api/table?n=10&algorithm=sieve
 app.get('/api/table', (request, response) => {

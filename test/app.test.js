@@ -18,6 +18,12 @@ describe('GET /', () => {
     expect(response.status).toBe(200);
     expect(response.text).toContain('<table></table>');
   });
+
+  it('does not reveal that the server uses Express', async () => {
+    const response = await request(app).get('/');
+
+    expect(response.headers['x-powered-by']).toBeUndefined();
+  });
 });
 
 describe('GET /api/table', () => {
