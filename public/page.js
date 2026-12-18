@@ -6,12 +6,15 @@ const numberFormat = new Intl.NumberFormat('en-GB');
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
-  const query = new URLSearchParams(new FormData(form));
-  const response = await fetch(`/api/table?${query}`);
-  const result = await response.json();
+  requestCount += 1;
+  const thisRequest = requestCount;
+  const result = await fetchTable(new URLSearchParams(new FormData(form)));
+  if (thisRequest !== requestCount) {
+    return; // a newer request was made while we waited, so this answer is out of date
+  }
 
   table.replaceChildren();
-  if (!response.ok) {
+  if (result.error) {
     message.textContent = result.error;
     return;
   }
@@ -20,6 +23,20 @@ form.addEventListener('submit', async (event) => {
   message.textContent = `Primes shown: ${primes.length}, from 2 to ${numberFormat.format(primes.at(-1))}.`;
   drawTable(result.table);
 });
+
+// Counts requests, so an answer that arrives after a newer request can be ignored.
+let requestCount = 0;
+
+// Asks the server for a table. Returns { table } or { error }, and never throws,
+// so the page can always tell the person what happened.
+async function fetchTable(query) {
+  try {
+    const response = await fetch(`/api/table?${query}`);
+    return await response.json();
+  } catch {
+    return { error: 'Could not get the table. Check the app is still running, then try again.' };
+  }
+}
 
 function drawTable(rows) {
   const head = table.createTHead();
